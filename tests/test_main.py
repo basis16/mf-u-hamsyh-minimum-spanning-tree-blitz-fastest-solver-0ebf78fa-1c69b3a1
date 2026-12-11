@@ -75,6 +75,8 @@ def test_hand_cases():
         (3, [(0, 1, (1 << 53) + 1), (1, 2, (1 << 53) + 3),
              (0, 2, (1 << 53) + 2)], (1 << 53) + 1 + (1 << 53) + 2),
         (5, [(0, 1, 0), (1, 2, 0), (2, 3, 0), (3, 4, 0)], 0),  # all zero
+        # disconnected despite huge weights inside each component
+        (4, [(0, 1, (1 << 62) - 1), (2, 3, (1 << 62) - 1)], -1),
     ]
     for n, edges, expected in cases:
         got = solve(encode(n, edges))
